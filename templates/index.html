@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="centered-container">
+    <h1>Bienvenue</h1>
+    {% if session.get('user') %}
+        <p>Bonjour <strong>{{ session['user']['login'] | capitalize }}</strong>, bienvenue sur notre plateforme!</p>
+        <div class="user-info">
+            <p>Statut du compte : {% if session['user'].get('private_account') %}Privé{% else %}Public{% endif %}</p>
+        </div>
+    {% else %}
+        <p>Veuillez <a href="/login">vous connecter</a> pour accéder à votre compte.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,701 @@
+* {
+    text-decoration: none;
+    color: var(--color-dark)
+}
+
+
+/* Bouton Retour / Annuler */
+.btn-back {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #f0f0f0; /* Gris clair */
+    color: #333;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.2s;
+}
+
+.btn-back:hover {
+    background-color: #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.btn-back:active {
+    background-color: #d0d0d0;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+
+
+.recipe-actions {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.recipe-actions select,
+.recipe-actions textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.recipe-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-info button {
+    margin-top: 5px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.recipe-info button:hover {
+    background-color: #2980b9;
+}
+
+.recipe-info {
+    position: relative;
+    padding-right: 30px;
+    /* espace pour le chevron */
+}
+
+.toggle-chevron {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    padding: 20px;
+}
+
+.toggle-chevron.open {
+    transform: translateY(-50%) rotate(90deg); /* tourné vers le bas */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* styles.css */
+
+/* --- Réinitialisation de Base --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    /* Fond gris très clair pour le corps */
+    color: #333;
+    /* Texte sombre */
+}
+
+/* --- Navigation Bar (Navbar) --- */
+.navbar {
+    background-color: #4CAF50;
+    /* Vert cuisine */
+    color: white;
+    padding: 10px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand p {
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* --- Menu de Navigation --- */
+.navbar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu li {
+    display: inline;
+}
+
+.navbar-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Utilisateur Connecté --- */
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.btn-logout {
+    background-color: #e74c3c;
+    /* Rouge pour déconnexion */
+    padding: 5px 10px !important;
+}
+
+.btn-logout:hover {
+    background-color: #c0392b !important;
+}
+
+/* --- Messages Flash (Alertes) --- */
+.alert {
+    background-color: #ffeaa7;
+    /* Jaune pâle pour avertissement */
+    color: #555;
+    padding: 10px 20px;
+    margin: 10px 0;
+    border-radius: 5px;
+    text-align: center;
+    border: 1px solid #fab1a0;
+}
+
+/* --- Contenu Principal (Le block content) --- */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* --- Liens d'Action (Ajouter / Administrer) --- */
+
+/* Style pour l'en-tête */
+h2 {
+    color: #34495e;
+    /* Bleu foncé pour la clarté */
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 20px;
+}
+
+#title-recipes {
+    margin-left: 10rem;
+}
+
+
+/* Conteneur des actions pour mieux gérer l'alignement */
+.action-links {
+    margin-bottom: 25px;
+    display: flex;
+    /* Permet d'aligner les boutons côte à côte si nécessaire */
+    justify-content: end;
+    margin-right: 10rem;
+    gap: 15px;
+    flex-wrap: wrap;
+    /* Assure la responsivité */
+}
+
+/* Style général pour les liens d'action transformés en boutons */
+.action-links a {
+    text-decoration: none;
+}
+
+.action-links p {
+    /* Transforme le <p> en élément de type bouton */
+    display: inline-block;
+    background-color: #4CAF50;
+    /* Couleur Verte pour l'action principale */
+    color: white;
+    /* Texte blanc */
+    padding: 10px 18px;
+    margin: 0;
+    /* Important pour éviter les marges inattendues */
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.95em;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.action-links p:hover {
+    background-color: #45a049;
+    /* Vert plus foncé au survol */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Style spécifique pour le bouton d'administration (optionnel, pour différencier) */
+.action-links a:nth-child(2) p {
+    background-color: #f39c12;
+    /* Orange pour l'administration/avertissement */
+}
+
+.action-links a:nth-child(2) p:hover {
+    background-color: #e67e22;
+    /* Orange plus foncé au survol */
+}
+
+
+
+
+
+
+
+
+
+
+
+/* --- Styles spécifiques au conteneur de formulaire (Ajouter une recette) --- */
+
+.centered-container {
+    /* Repris du layout, assure le centrage horizontal */
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.form-container {
+    max-width: 600px;
+    /* Limite la largeur du formulaire pour une meilleure lisibilité */
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+    color: #4CAF50;
+    /* Vert cohérent */
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+/* --- Groupement d'éléments de formulaire --- */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    /* Assure que padding et border sont inclus dans la largeur */
+    font-size: 1em;
+    resize: vertical;
+    /* Permet uniquement le redimensionnement vertical pour les textarea */
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.form-group textarea {
+    min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4CAF50;
+    /* Met en évidence l'élément focusé */
+    outline: none;
+}
+
+.form-group div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-group div input {
+    flex: 1;
+}
+
+.form-group div button {
+    padding: 5px 10px;
+}
+
+.form-group .ingredient-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Conteneur input + bouton */
+.add-ingredient {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Bouton "+" */
+#add-btn {
+    background-color: #28a745;
+    /* vert */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+#add-btn:hover {
+    background-color: #218838;
+}
+
+/* Bouton "X" pour supprimer */
+.ingredient-lists button {
+    background-color: #dc3545;
+    /* rouge */
+    color: white;
+    border: none;
+    padding: 2px 6px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 10%;
+    transition: background-color 0.2s;
+}
+
+.ingredient-lists button:hover {
+    background-color: #c82333;
+}
+
+/* Optionnel : style des <li> pour aligner le "X" */
+.ingredient-lists li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+
+
+
+
+
+
+/* --- Conteneur d'Authentification --- */
+
+.auth-container {
+    /* Centrage parfait du bloc d'authentification au milieu de la page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Assure que le conteneur prend au moins la hauteur restante de l'écran (si le layout.html n'a pas de hauteur définie, ceci peut nécessiter des ajustements sur <body> et <html>) */
+    min-height: calc(100vh - 70px);
+    padding: 20px;
+}
+
+.auth-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+    /* Limite la largeur de la carte */
+    text-align: center;
+}
+
+.auth-card h1 {
+    color: #4CAF50;
+    /* Vert cohérent */
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+/* --- Formulaire et Champs --- */
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-card input[type="text"],
+.auth-card input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.auth-card input:focus {
+    border-color: #4CAF50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+/* --- Bouton d'Action --- */
+
+.auth-card button[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.auth-card button[type="submit"]:hover {
+    background-color: #45a049;
+    transform: translateY(-1px);
+}
+
+/* --- Lien Secondaire --- */
+
+.auth-card p {
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+.auth-card p a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-card p a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Recipe Cards */
+.recipe-card {
+    background-color: var(--color-white);
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 16px;
+    transition: box-shadow 0.2s ease;
+}
+
+.recipe-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.recipes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+
+
+
+
+
+
+
+.status-section {
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.status-section h3 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ddd;
+}
+
+.recipes-table {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.recipe-row {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.recipe-info h4 {
+    margin: 0 0 8px 0;
+}
+
+.recipe-info p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.recipe-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 250px;
+}
+
+.recipe-actions select,
+.recipe-actions textarea {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.recipe-actions select:focus,
+.recipe-actions textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px; /* un peu d'espace au-dessus */
+    width: 100%;
+
+}
+
+.form-buttons .btn:hover {    
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+#account-form button {
+    margin-left: 10rem;
+}
+
+#account-form button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    border: none;
+    line-height: 1;
+    font-family: inherit;
+    box-sizing: border-box;
+    height: 42px;
+    background-color: #45a049;
+    color: white;
+}
+.btn:hover {
+    background-color: #39843c;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-small {
+    padding: 8px 15px;
+    background-color: #8d8b8b;
+    color: white;
+    border: none;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-small:hover {
+    background-color: #6c6a6a;
+}

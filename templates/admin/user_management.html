@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<div class="centered-container">
+    <h2>Gestion des utilisateurs</h2>
+
+    {% if users %}
+    <table class="user-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom d'utilisateur</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.login }}</td>
+                <td>
+                    {% if user.login != 'admin' %}
+                    <form method="post" action="{{ url_for('delete_user', user_id=user.id) }}"
+                        onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');">
+                        <button type="submit" class="btn-delete">Supprimer</button>
+                    </form>
+                    {% else %}
+                    <em>Utilisateur protégé</em>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Aucun utilisateur trouvé.</p>
+    {% endif %}
+</div>
+{% endblock %}

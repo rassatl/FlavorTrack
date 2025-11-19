@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='config.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <p>Recettes de cuisines</p>
+            </div>
+            <ul class="navbar-menu">
+                {% if session.get('user') %}
+                    <li><a href="{{ url_for('home') }}">Accueil</a></li>
+                    <li><a href="{{ url_for('recipes_root') }}">Recettes</a></li>
+                    {% if session.get('user').get('login') == 'admin' %}
+                    <li><a href="{{ url_for('admin_user_management') }}">Gestion des profils</a></li>
+                    {% else %}
+                    <li><a href="{{ url_for('user_profile') }}">Mon Profil</a></li>
+                    {% endif %}
+                    <li class="navbar-user">
+                        - <strong>{{ session['user']['login'] | capitalize }}</strong> -
+                        <a href="{{ url_for('logout') }}" class="btn-logout">Déconnexion</a>
+                    </li>
+                {% else %}
+                    <li><a href="{{ url_for('home') }}">Accueil</a></li>
+                    <li><a href="{{ url_for('login') }}">Connexion</a></li>
+                    <li><a href="{{ url_for('register') }}">Inscription</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+</body>
+</html>

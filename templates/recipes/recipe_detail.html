@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+<div class="centered-container">
+    <h1>{{ recipe.title }}</h1>
+
+    <div class="recipe-content">
+        <div class="recipe-section">
+            <h2>Description :</h2>
+            <p>{{ recipe.description }}</p>
+        </div>
+
+        <div class="recipe-section">
+            <h2>Instructions :</h2>
+            <p>{{ recipe.instructions }}</p>
+        </div>
+
+        <div class="recipe-section">
+            <h2>Ingrédients :</h2>
+            <ul>
+                {% for ingredient in recipe.ingredients %}
+                    <li>{{ ingredient }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="recipe-section">
+            <!-- nombre d'étoiles -->
+             <h2>Note :</h2>
+            <p>
+                {% for i in range(1, 6) %}
+                    {% if i <= recipe.rating %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+        </div> 
+
+    </div>
+
+    <div class="recipe-footer">
+        <a href="javascript:history.back()" class="btn-back">Retour aux recettes</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Inscription</h1>
+
+        <form method="post">
+            <label for="name">Nom d'utilisateur : (3-16 characters)</label>
+            <input id="name" name="name" type="text" pattern="\w{3,16}" required placeholder="Nom d'utilisateur" />
+
+            <label for="password">Mot de passe : (min : 4)</label>
+            <input id="password" name="password" type="password" pattern="(?=.*[A-Za-z]).{4,}" required
+                placeholder="4 caractères minimum" />
+
+            <label>Type de compte :</label>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; align-items: center; justify-content: center;">
+                <div>
+                    <input type="radio" id="account_type_public" name="account_type" value="public" checked>
+                    <label for="account_type_public">Public</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="account_type_private" name="account_type" value="private">
+                    <label for="account_type_private">Privé</label>
+                </div>
+            </div>
+
+
+            <button type="submit">S'inscrire</button>
+        </form>
+
+        <p><a href="{{ url_for('login') }}">Se connecter</a></p>
+    </div>
+</div>
+{% endblock %}

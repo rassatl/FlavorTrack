@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+{% block title %}Recettes{% endblock %}
+{% block content %}
+{% if userlist %}
+<h2 id="title-recipes">Visibilité du compte :</h2>
+<div id="user-body">
+</div>
+<h2 id="title-recipes">Mes Recettes :</h2>
+{% else %}
+<h2 id="title-recipes">Liste des recettes publiques :</h2>
+{% endif %}
+<div class="action-links">
+    {% if session.get('user').get('login') == 'admin' %}
+    <a href="{{ url_for('admin_recipes')}}">
+        <p>Administrer les recettes</p>
+    </a>
+    {% else %}
+    <a href="{{ url_for('add_recipe') }}">
+        <p>+ Ajouter une recette</p>
+    </a>
+    {% endif %}
+</div>
+{% if recipes %}
+<div class="centered-container">
+    <div class="recipes-container">
+        {% for recipe in recipes %}
+        {% if userlist %}
+        <a href="{{ url_for('user_profile_recipe_detail', recipe_id=recipe.id) }}">
+            {% else %}
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}">
+                {% endif %}
+                <div class="recipe-card">
+                    <h2>{{ recipe.title }}</h2>
+                    <p>{{ recipe.description }}</p>
+                </div>
+            </a>
+            {% endfor %}
+    </div>
+</div>
+{% else %}
+<p>Aucune recettes disponibles</p>
+{% endif %}
+<script>
+    async function refreshTable() {
+        const tbody = document.getElementById('user-body');
+        tbody.innerHTML = `
+            <form id="account-form" method="POST">
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; justify-content: left; margin-left: 10rem;">
+                    <div>
+                        <input type="radio" id="account_type_public" name="account_type" value="public">
+                        <label for="account_type_public">Public</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="account_type_private" name="account_type" value="private">
+                        <label for="account_type_private">Privé</label>
+                    </div>
+                </div>
+                <button type="submit">Valider</button>
+            </form>
+        `;
+
+        const userAccountType = "{{ 'private' if session.get('user').get('private_account') else 'public' }}";
+
+        if (userAccountType === "private") {
+            document.getElementById("account_type_private").checked = true;
+            document.getElementById("account_type_public").checked = false;
+        } else {
+            document.getElementById("account_type_private").checked = false;
+            document.getElementById("account_type_public").checked = true;
+        }
+
+        document.getElementById('account-form').addEventListener('submit', handleFormSubmission);
+    }
+
+
+    async function handleFormSubmission(event) {
+        event.preventDefault();
+        const selectedRadio = document.querySelector('input[name="account_type"]:checked');
+        if (selectedRadio) {
+            await toggleTask(selectedRadio.value);
+        }
+    }
+
+    async function toggleTask(accountType) {
+        if (!confirm(`Voulez-vous vraiment mettre votre compte en ${accountType} ?`)) return;
+
+        fetch('/update_account_type', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ account_type: accountType })
+        }).then(response => {
+            if (response.ok) {
+                console.log("Type de compte mis à jour avec succès.");
+            } else {
+                alert('Échec de la mise à jour.');
+            }
+        }).catch(error => {
+            console.error('Erreur:', error);
+        });
+    }
+
+    refreshTable();
+</script>
+
+{% endblock %}

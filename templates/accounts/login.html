@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Connexion</h1>
+        
+        <form method="post">
+            <input type="text" name="name" placeholder="Utilisateur" required>
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+        
+        <p><a href="{{ url_for('register') }}">Créer un compte</a></p>
+    </div>
+</div>
+{% endblock %}

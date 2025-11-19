@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+
+{% block title %}Validation des recettes{% endblock %}
+
+{% block content %}
+<div class="centered-container">
+    <h2>Validation des recettes</h2>
+
+    {% set statuses = {'a valider': 'warning', 'a modifier': 'info', 'valide': 'success', 'refuse': 'danger'} %}
+
+    {% for status, badge_class in statuses.items() %}
+    <div class="status-section">
+        <h3>{{ status|upper }}</h3>
+
+        {% set recipes_with_status = recipes|selectattr('status', 'equalto', status)|list %}
+
+        {% if recipes_with_status %}
+        <div class="recipes-table">
+            {% for recipe in recipes_with_status %}
+            <div class="recipe-row">
+                <div class="recipe-info" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4>{{ recipe.title }}</h4>
+                        <p>{{ recipe.description }}</p>
+                    </div>
+
+                    <div style="display: flex; gap: 5px; align-items: center;">
+                        <span class="toggle-chevron" id="chevron-{{ recipe.id }}"
+                              onclick="toggleUpdatingRecipe({{ recipe.id }})">&#9654;</span>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('update_recipe_status', recipe_id=recipe.id) }}"
+                      class="recipe-actions" id="update-form-{{ recipe.id }}" style="display:none; margin-top: 10px;">
+                    <select name="status" required>
+                        <option value="">-- Changer le statut --</option>
+                        <option value="a valider">À valider</option>
+                        <option value="a modifier">À modifier</option>
+                        <option value="valide">Validé</option>
+                        <option value="refuse">Refusé</option>
+                    </select>
+
+                     <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+
+                    <textarea name="notes" placeholder="Notes (optionnel)" rows="2"></textarea>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn">Mettre à jour</button>
+                        <button type="button" class="btn-danger" 
+                                onclick="deleteRecipe({{ recipe.id }})">Supprimer</button>
+                        <button type="button" class="btn-small"
+                                onclick="toggleUpdatingRecipe({{ recipe.id }})">Annuler</button>
+                    </div>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="color: #999;">Aucune recette avec ce statut</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    function toggleUpdatingRecipe(recipeId) {
+        const form = document.getElementById(`update-form-${recipeId}`);
+        const chevron = document.getElementById(`chevron-${recipeId}`);
+
+        if (form.style.display === "none" || form.style.display === "") {
+            form.style.display = "block";
+            chevron.classList.add("open"); // > => v
+        } else {
+            form.style.display = "none";
+            chevron.classList.remove("open"); // v => >
+        }
+    }
+
+    function deleteRecipe(recipeId) {
+    if (!confirm('Voulez-vous vraiment supprimer cette recette ?')) return;
+    fetch(`/admin/recipe/${recipeId}/delete`, { method: 'POST' }).then(response => {
+        if (response.ok) {
+            location.reload();
+        } else {
+            alert('Erreur lors de la suppression de la recette.');
+        }
+    }).catch(error => {
+        console.error('Erreur:', error);
+        alert('Erreur lors de la suppression de la recette.');
+    });
+}
+
+</script>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block title %}Ajouter une recette{% endblock %}
+
+{% block content %}
+<div class="centered-container">
+    <div class="form-container">
+        <h2>Ajouter une recette</h2>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="title">Titre</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="ingredients">Ingrédients <em>(Ceci est une liste à puce, possibilité d'appuyer sur la touche "Entrer" pour valider la saisie)</em></label>
+                <div class="add-ingredient">
+                    <input type="text" id="ingredient" name="ingredient" placeholder="Ajouter un ingrédient">
+                    <input type="hidden" id="ingredients-hidden" name="ingredients">
+                    <button type="button" id="add-btn">+</button>
+                </div>
+
+                <div class="ingredient-lists" id="ingredient-lists"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="instructions">Instructions</label>
+                <textarea id="instructions" name="instructions" required
+                    placeholder="Les étapes de préparation"></textarea>
+            </div>
+
+            <button type="submit" class="btn">Ajouter</button>
+            <a href="javascript:history.back()" class="btn btn-danger">Annuler</a>
+        </form>
+    </div>
+</div>
+
+<script>
+let count = 0;
+let ingredients = [];
+
+function updateHiddenField() {
+    document.getElementById("ingredients-hidden").value = JSON.stringify(ingredients);
+}
+
+function addIngredient() {
+    const input = document.getElementById("ingredient");
+    const value = input.value.trim();
+    if (value === "") return;
+
+    ingredients.push(value);
+    updateHiddenField();
+
+    const listsContainer = document.getElementById("ingredient-lists");
+    const columnIndex = Math.floor(count / 10);
+    const columnId = "ingredient-list-" + columnIndex;
+
+    let column = document.getElementById(columnId);
+    if (!column) {
+        column = document.createElement("ul");
+        column.id = columnId;
+        listsContainer.appendChild(column);
+    }
+
+    const li = document.createElement("li");
+    li.textContent = value + " ";
+
+    // Crée le bouton "X" pour supprimer
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.textContent = "X";
+    removeBtn.style.marginLeft = "8px";
+    removeBtn.addEventListener("click", function() {
+        const index = ingredients.indexOf(value);
+        if (index > -1) {
+            ingredients.splice(index, 1);  // supprime de la liste
+            updateHiddenField();
+        }
+        li.remove(); // supprime l'élément du DOM
+        count--;
+    });
+
+    li.appendChild(removeBtn);
+    column.appendChild(li);
+
+    count++;
+    input.value = "";
+    input.focus();
+}
+
+// Bouton +
+document.getElementById("add-btn").addEventListener("click", addIngredient);
+
+// Entrée
+document.getElementById("ingredient").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        addIngredient();
+    }
+});
+</script>
+{% endblock %}
